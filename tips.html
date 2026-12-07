@@ -145,9 +145,53 @@
       color: rgba(16,32,67,0.8);
       text-decoration: underline;
     }
+    /* ─── NOTICE ─── */
+    .notice {
+      border: 1px solid rgba(47,85,138,0.3);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px 16px 14px;
+      margin-bottom: 36px;
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+
+    .notice-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .notice p { margin-bottom: 10px; }
+
+    .notice ul {
+      padding-left: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .notice .notice-sign {
+      margin: 14px 0 0;
+      text-align: right;
+      font-size: 0.82rem;
+      color: rgba(16,32,67,0.7);
+    }
   </style>
 </head>
 <body>
+
+  <!-- 不具合のお知らせ（修正版の配信後に削除） -->
+  <section class="notice" id="notice">
+    <h2 class="notice-title">【不具合のお知らせ】集中タイム終了後・起動時にアプリが固まる問題について</h2>
+    <p>現在、一部の端末で次の不具合が発生しています。</p>
+    <ul>
+      <li>集中タイムが終わったあと、ご褒美を受け取る途中でアプリが固まり、休憩に進めない</li>
+      <li>アプリを開いたときに画面が固まる、またはアプリが終了してしまう</li>
+    </ul>
+    <p>近日中に配信するアップデートで修正いたします。</p>
+    <p>配信まで、今しばらくお待ちください。<br>ご不便をおかけしていることを、心よりお詫び申し上げます。</p>
+    <p class="notice-sign">2026年12月7日<br>スマやめサポート</p>
+  </section>
 
   <p class="toc-label">便利な使い方目次</p>
   <nav class="toc" id="toc">
