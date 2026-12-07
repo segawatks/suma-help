@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スマやめ 禁止アプリの不具合ガイド</title>
+<style>
+/* layout: one narrow column for a phone; pick a symptom at the top, numbered steps below, form link last */
+:root{
+  --bg:#f3f7f8; --surface:#ffffff; --ink:#12303a; --muted:#56707a;
+  --accent:#0b7f8c; --accent-ink:#ffffff; --line:#d5e2e5; --tint:#e2f1f2;
+  --display:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+  --body:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1d23; --surface:#132a32; --ink:#e6f1f3; --muted:#9bb4bb;
+    --accent:#58c7d2; --accent-ink:#06262b; --line:#274650; --tint:#183640; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1d23; --surface:#132a32; --ink:#e6f1f3; --muted:#9bb4bb;
+  --accent:#58c7d2; --accent-ink:#06262b; --line:#274650; --tint:#183640; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%}
+main{max-width:34rem;margin:0 auto;padding:28px 18px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.4}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{display:flex;flex-direction:column;gap:10px}
+.top .app{font-family:var(--display);font-weight:700;font-size:.85rem;color:var(--accent);letter-spacing:.04em}
+.top h1{font-size:1.6rem}
+.top p{margin:0;color:var(--muted)}
+</style>
+<header class="top">
+  <div class="app">スマやめ サポート</div>
+  <h1>禁止アプリがうまく動かないとき</h1>
+  <p>ほとんどの場合、下の手順で直ります。お問い合わせの前に、あてはまる症状の手順をお試しください。</p>
+</header>
+
+<style>
+.pick{display:flex;flex-direction:column;gap:10px}
+.pick h2{font-size:1rem;color:var(--muted)}
+.pick a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-family:var(--display);font-weight:700;line-height:1.5}
+.pick a span.arrow{color:var(--accent);font-size:1.2rem;flex:none}
+.pick a small{display:block;font-family:var(--body);font-weight:400;color:var(--muted);font-size:.85rem}
+</style>
+<nav class="pick" aria-label="症状を選ぶ">
+  <h2>どちらの症状ですか</h2>
+  <a href="#not-blocked"><span>禁止アプリがブロックされない<small>禁止にしたのに開けてしまう</small></span><span class="arrow" aria-hidden="true">↓</span></a>
+  <a href="#over-blocked"><span>禁止にしていないアプリが制限される<small>YouTube や Instagram など</small></span><span class="arrow" aria-hidden="true">↓</span></a>
+</nav>
+
+<style>
+.sym{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.sym h2{font-size:1.25rem;padding-bottom:8px;border-bottom:2px solid var(--accent)}
+.sym>p{margin:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 58px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:15px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.steps h3{font-size:1.05rem;margin-bottom:4px}
+.steps p{margin:0}
+.path{display:block;margin:8px 0;padding:8px 12px;background:var(--tint);border-radius:8px;font-weight:600}
+.note{color:var(--muted);font-size:.9rem}
+</style>
+<section class="sym" id="not-blocked">
+  <h2>禁止アプリがブロックされない</h2>
+  <p>効果が高い順に並べています。上から順にお試しください。</p>
+  <ol class="steps">
+    <li>
+      <h3>禁止アプリを選び直す</h3>
+      <p>スマやめの中で、禁止アプリの選択を一度すべて解除し、もう一度選び直して保存してください。いちばん多くのケースがこれで直ります。</p>
+    </li>
+    <li>
+      <h3>iPhoneを再起動する</h3>
+      <p>電源を切って入れ直すと、iOSとの連携が張り直されます。</p>
+    </li>
+    <li>
+      <h3>スクリーンタイムの制限を入れ直す</h3>
+      <p><span class="path">設定 → アプリ → スマやめ → スクリーンタイムの制限</span>をオフにして、もう一度オンに戻してください。オンにした直後に許可を求められたら「許可」を選んでください。</p>
+    </li>
+    <li>
+      <h3>iOSを最新にアップデートする</h3>
+      <p>この不具合は、iOSの更新で改善する場合があります。</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sym" id="over-blocked">
+  <h2>禁止にしていないアプリが制限される</h2>
+  <p>YouTube や Instagram などが、禁止にしていないのに制限される場合です。Webドメインが禁止リストに入っていることが原因です。</p>
+  <ol class="steps">
+    <li>
+      <h3>禁止アプリの選択画面で検索する</h3>
+      <p>制限されてしまうアプリの名前の一部で検索します。YouTube なら「you」、Instagram なら「insta」です。</p>
+    </li>
+    <li>
+      <h3>ドメインのチェックを外す</h3>
+      <p>検索した文字列を含むドメインにチェックが入っていたら、外して保存してください。</p>
+    </li>
+  </ol>
+</section>
+
+<style>
+.why{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.why summary{cursor:pointer;padding:12px 0;font-family:var(--display);font-weight:700}
+.why p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+</style>
+<details class="why">
+  <summary>なぜ起きるのか（詳しい解説）</summary>
+  <p>スマやめのアプリブロックは、Appleの「スクリーンタイム」機能（Screen Time API）を利用しています。そのため、アプリ本体ではなくiOS側の状態に左右されます。</p>
+  <p>iOSのアップデート後などに、iOSがアプリに渡す「ブロック対象アプリの識別情報（トークン）」がずれると、選んだはずのアプリがブロックされなくなることがあります。</p>
+  <p>これはiOS側の既知の不具合で、スマやめ側だけでは根本的に解決できません。開発者からAppleに報告していますが、まだ修正されていないのが現状です。</p>
+</details>
+
+<style>
+.next{display:flex;flex-direction:column;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.next h2{font-size:1.1rem}
+.next p{margin:0;color:var(--muted)}
+.btn{display:block;text-align:center;padding:15px 18px;background:var(--accent);color:var(--accent-ink);border-radius:14px;text-decoration:none;font-family:var(--display);font-weight:700}
+</style>
+<section class="next">
+  <h2>それでも直らないとき</h2>
+  <p>お手数ですが、フォームからお知らせください。うまく動かないアプリの名前を書いていただけると、調査が早く進みます。</p>
+  <a class="btn" id="form-link" href="https://docs.google.com/forms/d/1tnR1QCHxg6D33nwQmTS41uuvSs-m3_SbFgqYFW7zj-8/viewform">不具合・要望フォームを開く</a>
+</section>
+
+</main>
+<script>
+// このページに付いてきたパラメータ（アプリIDの事前入力など）を、そのままフォームのURLに引き継ぐ
+(function(){
+  try{
+    var q = window.location.search;
+    if(q && q.length > 1){
+      var a = document.getElementById('form-link');
+      a.href = a.href + q;
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
