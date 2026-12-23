@@ -74,6 +74,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 .cant{background:var(--tint);border-radius:14px;padding:14px 16px}
 .cant h3{font-size:1rem;margin-bottom:4px}
 .cant p{margin:0}
+.fixed-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 18px;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;font-family:var(--display);font-size:.9rem;font-weight:700;line-height:1.5;cursor:pointer}
+.fixed-btn.tapped{background:var(--accent);color:var(--accent-ink);cursor:default}
+.fixed-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.fixed-count{font-variant-numeric:tabular-nums}
 </style>
 <section class="sym" id="not-blocked">
   <h2>禁止アプリがブロックされない</h2>
@@ -82,18 +86,22 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
     <li>
       <h3>禁止アプリを選び直す</h3>
       <p>スマやめの中で、禁止アプリの選択を一度すべて解除し、もう一度選び直して保存してください。いちばん多くのケースがこれで直ります。</p>
+      <button type="button" class="fixed-btn" data-key="suma-fix-reselect">これで直った <span class="fixed-count"></span></button>
     </li>
     <li>
       <h3>iPhoneを再起動する</h3>
       <p>電源を切って入れ直すと、iOSとの連携が張り直されます。</p>
+      <button type="button" class="fixed-btn" data-key="suma-fix-restart">これで直った <span class="fixed-count"></span></button>
     </li>
     <li>
       <h3>スクリーンタイムの制限を入れ直す</h3>
       <p><span class="path">設定 → アプリ → スマやめ → スクリーンタイムの制限</span>をオフにして、もう一度オンに戻してください。オンにした直後に許可を求められたら「許可」を選んでください。</p>
+      <button type="button" class="fixed-btn" data-key="suma-fix-screentime">これで直った <span class="fixed-count"></span></button>
     </li>
     <li>
       <h3>iOSを最新にアップデートする</h3>
       <p>この不具合は、iOSの更新で改善する場合があります。</p>
+      <button type="button" class="fixed-btn" data-key="suma-fix-ios-update">これで直った <span class="fixed-count"></span></button>
     </li>
   </ol>
   <div class="cant">
@@ -113,6 +121,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
     <li>
       <h3>ドメインのチェックを外す</h3>
       <p>検索した文字列を含むドメインにチェックが入っていたら、外して保存してください。</p>
+      <button type="button" class="fixed-btn" data-key="suma-fix-domain">これで直った <span class="fixed-count"></span></button>
     </li>
   </ol>
   <p>アプリごとに検索する文字は、ページ末尾の<a href="#domains">アプリと対応するドメインの一覧</a>をご覧ください。</p>
@@ -201,6 +210,41 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
       a.href = a.href + q;
     }
   }catch(e){}
+})();
+
+// 「これで直った」ボタン（やめったーの使い方ページの「参考になった」と同じ仕組み）
+(function(){
+  var API = 'https://abacus.jasoncameron.dev';
+
+  async function request(action, key){
+    var res = await fetch(API + '/' + action + '/' + key + '/naotta');
+    if(action === 'get' && res.status === 404) return 0; // まだ誰も押していない
+    if(!res.ok) throw new Error(res.status);
+    return (await res.json()).value;
+  }
+
+  document.querySelectorAll('.fixed-btn').forEach(function(btn){
+    var key = btn.dataset.key;
+    var countEl = btn.querySelector('.fixed-count');
+
+    if(localStorage.getItem(key)) btn.classList.add('tapped');
+
+    // 初期カウント取得
+    request('get', key).then(function(n){
+      if(!countEl.textContent) countEl.textContent = n;
+    }).catch(function(){});
+
+    btn.addEventListener('click', async function(){
+      if(localStorage.getItem(key)) return; // 既にタップ済み
+      btn.disabled = true;
+      try{
+        countEl.textContent = await request('hit', key);
+        btn.classList.add('tapped');
+        localStorage.setItem(key, '1');
+      }catch(e){}
+      btn.disabled = false;
+    });
+  });
 })();
 </script>
 </body>
