@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://abacus.jasoncameron.dev" crossorigin>
 <title>スマやめ 禁止アプリの不具合ガイド</title>
 <style>
 /* layout: one narrow column for a phone; pick a symptom at the top, numbered steps below, form link last */
@@ -184,7 +185,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
   <p>下のアプリに意図しない制限がかかる場合は、禁止アプリの選択画面で「検索する文字」を入力し、表示されたドメインのチェックを外して保存してください。</p>
   <p class="note">Apple の関連付けファイルで確認できたものです（2026年12月時点）。www. が付いたドメインも同じ扱いです。</p>
   <table class="dtable">
-    <thead><tr><th scope="col">アプリ</th><th scope="col">禁止リストにあると制限されるドメイン</th><th scope="col">検索する文字</th><th scope="col">直ったら</th></tr></thead>
+    <thead><tr><th scope="col">アプリ</th><th scope="col">禁止リストにあると制限されるドメイン</th><th scope="col">検索する文字</th><th scope="col" aria-label="直った"></th></tr></thead>
     <tbody>
     <tr><th scope="row">LINE</th><td><code>line.me</code><code>liff.line.me</code></td><td><code>line</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-line">直った <span class="fixed-count"></span></button></td></tr>
     <tr><th scope="row">Spotify</th><td><code>spotify.com</code><code>open.<wbr>spotify.com</code><code>spotify.link</code></td><td><code>spoti</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-spotify">直った <span class="fixed-count"></span></button></td></tr>
@@ -246,49 +247,72 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
     }
   }
 
-  // 初期カウント取得。カウンターは10秒に30回までなので、画面に入ったボタンから間隔をあけて取得する
-  var queue = [], running = false;
-  async function load(btn){
-    queue.push(btn);
-    if(running) return;
-    running = true;
-    while(queue.length){
-      showCount(queue.shift());
-      await wait(450);
-    }
-    running = false;
+  function store(name, value){ // 保存できない環境でも止まらないようにする
+    try{
+      if(value === undefined) return localStorage.getItem(name);
+      localStorage.setItem(name, value);
+    }catch(e){}
+    return null;
   }
-  function showCount(btn){
-    var countEl = btn.querySelector('.fixed-count');
+
+  function show(btn, n){
+    btn.querySelector('.fixed-count').textContent = n;
+    store('count-' + btn.dataset.key, n); // 次に開いたとき、すぐ出すため
+  }
+
+  // カウンターは10秒に30回まで。24回まではまとめて取りに行き、残りはボタンを押したとき用に空けておく
+  var LIMIT = 24, WINDOW = 10500;
+  var queue = [], timer = null;
+  var sent = JSON.parse(store('count-sent') || '[]'); // 読み込み直した直後も数えられるように残す
+
+  function flush(){
+    timer = null;
+    var now = Date.now();
+    sent = sent.filter(function(t){ return t <= now && now - t < WINDOW; });
+    while(queue.length && sent.length < LIMIT){
+      sent.push(now);
+      refresh(queue.shift());
+    }
+    store('count-sent', JSON.stringify(sent));
+    if(queue.length) timer = setTimeout(flush, sent[0] + WINDOW - now);
+  }
+
+  function refresh(btn){
     request('get', btn.dataset.key).then(function(n){
-      if(!countEl.textContent) countEl.textContent = n;
+      if(!btn.pressed) show(btn, n);
     }).catch(function(){});
   }
 
+  // 画面に近づいたボタンから、見える少し前に取りに行く
   var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting) return;
       seen.unobserve(e.target);
-      load(e.target);
+      queue.push(e.target);
     });
-  }) : null;
+    if(queue.length && !timer) flush();
+  }, {rootMargin: '800px 0px'}) : null;
 
   document.querySelectorAll('.fixed-btn').forEach(function(btn){
     var key = btn.dataset.key;
-    if(localStorage.getItem(key)) btn.classList.add('tapped');
-    if(seen) seen.observe(btn); else load(btn);
+    if(store(key)) btn.classList.add('tapped');
+    btn.querySelector('.fixed-count').textContent = store('count-' + key) || '';
+    if(seen) seen.observe(btn); else queue.push(btn);
 
     btn.addEventListener('click', async function(){
-      if(localStorage.getItem(key)) return; // 既にタップ済み
+      if(store(key)) return; // 既にタップ済み
       btn.disabled = true;
       try{
-        btn.querySelector('.fixed-count').textContent = await request('hit', key);
+        var n = await request('hit', key);
+        btn.pressed = true;
+        show(btn, n);
         btn.classList.add('tapped');
-        localStorage.setItem(key, '1');
+        store(key, '1');
       }catch(e){}
       btn.disabled = false;
     });
   });
+  if(!seen) flush();
 })();
 </script>
 </body>
