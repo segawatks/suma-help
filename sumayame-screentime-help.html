@@ -74,7 +74,8 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 .cant{background:var(--tint);border-radius:5px;padding:14px 16px}
 .cant h3{font-size:1rem;margin-bottom:4px}
 .cant p{margin:0}
-.fixed-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 18px;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;font-family:var(--display);font-size:.9rem;font-weight:700;line-height:1.5;cursor:pointer}
+.fixed-btn{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:4px 9px;background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:999px;font-family:var(--display);font-size:.66rem;font-weight:700;line-height:1.5;cursor:pointer}
+.fixed-btn::after{content:"";position:absolute;inset:-9px} /* 見た目より広くタップできるようにする */
 .fixed-btn.tapped{background:var(--accent);color:var(--accent-ink);cursor:default}
 .fixed-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .fixed-count{font-variant-numeric:tabular-nums}
