@@ -74,7 +74,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 .cant{background:var(--tint);border-radius:5px;padding:14px 16px}
 .cant h3{font-size:1rem;margin-bottom:4px}
 .cant p{margin:0}
-.fixed-btn{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:4px 9px;background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:999px;font-family:var(--display);font-size:.66rem;font-weight:700;line-height:1.5;cursor:pointer}
+.fixed-btn{position:relative;display:flex;align-items:center;gap:4px;width:fit-content;margin:10px 0 0 auto;padding:4px 9px;background:var(--surface);color:var(--accent);border:1px solid var(--accent);border-radius:999px;font-family:var(--display);font-size:.66rem;font-weight:700;line-height:1.5;cursor:pointer}
 .fixed-btn::after{content:"";position:absolute;inset:-9px} /* 見た目より広くタップできるようにする */
 .fixed-btn.tapped{background:var(--accent);color:var(--accent-ink);cursor:default}
 .fixed-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -159,43 +159,58 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 .dtable{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden;font-size:.88rem;line-height:1.5}
 .dtable th,.dtable td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .dtable thead th{background:var(--tint);font-family:var(--display);font-size:.8rem;color:var(--muted)}
-.dtable tbody th{font-family:var(--display);font-weight:700;width:26%}
-.dtable td:nth-child(2){width:46%}
+.dtable tbody th{font-family:var(--display);font-weight:700}
 .dtable tr:last-child th,.dtable tr:last-child td{border-bottom:none}
 .dtable code{display:inline-block;margin:0 4px 4px 0;padding:1px 6px;background:var(--tint);border-radius:2px;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;white-space:nowrap}
+.dtable td:last-child{text-align:right;vertical-align:middle}
+.dtable .fixed-btn{display:inline-block;margin:0;padding:4px 7px;border-radius:14px;line-height:1.35;text-align:center;white-space:nowrap}
+@media (max-width:479px){
+  .dtable{font-size:.76rem}
+  .dtable th,.dtable td{padding:10px 3px}
+  .dtable th:first-child{padding-left:8px}
+  .dtable td:last-child{padding-right:6px}
+  .dtable thead th{font-size:.68rem}
+  .dtable code{padding:1px 4px;margin-right:0;font-family:var(--body);font-size:.64rem;white-space:normal}
+  .dtable .fixed-btn{padding:4px 5px;font-size:.62rem}
+}
+@media (max-width:374px){
+  .dtable tbody th{width:22%}
+  .dtable td:nth-child(3),.dtable td:last-child{width:1%}
+  .dtable td:nth-child(2) code{overflow-wrap:anywhere}
+}
 </style>
 <section class="domains" id="domains">
   <h2>アプリと対応するドメインの一覧</h2>
   <p>下のアプリに意図しない制限がかかる場合は、禁止アプリの選択画面で「検索する文字」を入力し、表示されたドメインのチェックを外して保存してください。</p>
   <p class="note">Apple の関連付けファイルで確認できたものです（2026年12月時点）。www. が付いたドメインも同じ扱いです。</p>
   <table class="dtable">
-    <thead><tr><th scope="col">アプリ</th><th scope="col">禁止リストにあると制限されるドメイン</th><th scope="col">検索する文字</th></tr></thead>
+    <thead><tr><th scope="col">アプリ</th><th scope="col">禁止リストにあると制限されるドメイン</th><th scope="col">検索する文字</th><th scope="col">直ったら</th></tr></thead>
     <tbody>
-    <tr><th scope="row">LINE</th><td><code>line.me</code><code>liff.line.me</code></td><td><code>line</code></td></tr>
-    <tr><th scope="row">Spotify</th><td><code>spotify.com</code><code>open.spotify.com</code><code>spotify.link</code></td><td><code>spoti</code></td></tr>
-    <tr><th scope="row">YouTube</th><td><code>youtube.com</code><code>youtu.be</code><code>google.com</code></td><td><code>you</code><code>google</code></td></tr>
-    <tr><th scope="row">YouTube Music</th><td><code>music.youtube.com</code><code>google.com</code></td><td><code>you</code><code>google</code></td></tr>
-    <tr><th scope="row">Instagram</th><td><code>instagram.com</code><code>facebook.com</code><code>threads.com</code><code>threads.net</code></td><td><code>insta</code><code>facebook</code><code>threads</code></td></tr>
-    <tr><th scope="row">Threads</th><td><code>threads.com</code><code>threads.net</code><code>facebook.com</code></td><td><code>threads</code><code>facebook</code></td></tr>
-    <tr><th scope="row">Facebook</th><td><code>facebook.com</code></td><td><code>facebook</code></td></tr>
-    <tr><th scope="row">Messenger</th><td><code>messenger.com</code><code>facebook.com</code></td><td><code>messenger</code><code>facebook</code></td></tr>
-    <tr><th scope="row">TikTok</th><td><code>tiktok.com</code></td><td><code>tiktok</code></td></tr>
-    <tr><th scope="row">X（旧Twitter）</th><td><code>x.com</code><code>twitter.com</code></td><td><code>x.com</code><code>twitter</code></td></tr>
-    <tr><th scope="row">Discord</th><td><code>discord.com</code><code>discord.gg</code></td><td><code>discord</code></td></tr>
-    <tr><th scope="row">Netflix</th><td><code>netflix.com</code></td><td><code>netflix</code></td></tr>
-    <tr><th scope="row">Twitch</th><td><code>twitch.tv</code></td><td><code>twitch</code></td></tr>
-    <tr><th scope="row">Snapchat</th><td><code>snapchat.com</code></td><td><code>snap</code></td></tr>
-    <tr><th scope="row">Reddit</th><td><code>reddit.com</code></td><td><code>reddit</code></td></tr>
-    <tr><th scope="row">WhatsApp</th><td><code>whatsapp.com</code></td><td><code>whatsapp</code></td></tr>
-    <tr><th scope="row">BeReal</th><td><code>bere.al</code></td><td><code>bere</code></td></tr>
-    <tr><th scope="row">ABEMA</th><td><code>abema.tv</code></td><td><code>abema</code></td></tr>
-    <tr><th scope="row">TVer</th><td><code>tver.jp</code></td><td><code>tver</code></td></tr>
-    <tr><th scope="row">ニコニコ動画</th><td><code>nicovideo.jp</code></td><td><code>nico</code></td></tr>
-    <tr><th scope="row">Amazon（ショッピング）・Amazon Music</th><td><code>amazon.co.jp</code></td><td><code>amazon</code></td></tr>
-    <tr><th scope="row">Prime Video</th><td><code>primevideo.com</code><code>amazon.co.jp</code></td><td><code>prime</code><code>amazon</code></td></tr>
-    <tr><th scope="row">メルカリ</th><td><code>jp.mercari.com</code></td><td><code>mercari</code></td></tr>
-    <tr><th scope="row">ChatGPT</th><td><code>chatgpt.com</code></td><td><code>chatgpt</code></td></tr>
-    <tr><th scope="row">Gmail・Googleマップ・Googleフォト・Google ドライブ・Gemini など</th><td><code>google.com</code></td><td><code>google</code></td></tr>
+    <tr><th scope="row">LINE</th><td><code>line.me</code><code>liff.line.me</code></td><td><code>line</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-line">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Spotify</th><td><code>spotify.com</code><code>open.<wbr>spotify.com</code><code>spotify.link</code></td><td><code>spoti</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-spotify">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">YouTube</th><td><code>youtube.com</code><code>youtu.be</code><code>google.com</code></td><td><code>you</code><code>google</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-youtube">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">YouTube Music</th><td><code>music.<wbr>youtube.com</code><code>google.com</code></td><td><code>you</code><code>google</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-youtube-music">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Instagram</th><td><code>instagram.com</code><code>facebook.com</code><code>threads.com</code><code>threads.net</code></td><td><code>insta</code><code>facebook</code><code>threads</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-instagram">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Threads</th><td><code>threads.com</code><code>threads.net</code><code>facebook.com</code></td><td><code>threads</code><code>facebook</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-threads">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Facebook</th><td><code>facebook.com</code></td><td><code>facebook</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-facebook">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Messenger</th><td><code>messenger.com</code><code>facebook.com</code></td><td><code>messenger</code><code>facebook</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-messenger">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">TikTok</th><td><code>tiktok.com</code></td><td><code>tiktok</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-tiktok">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">X（旧Twitter）</th><td><code>x.com</code><code>twitter.com</code></td><td><code>x.com</code><code>twitter</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-x">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Discord</th><td><code>discord.com</code><code>discord.gg</code></td><td><code>discord</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-discord">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Netflix</th><td><code>netflix.com</code></td><td><code>netflix</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-netflix">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Twitch</th><td><code>twitch.tv</code></td><td><code>twitch</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-twitch">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Snapchat</th><td><code>snapchat.com</code></td><td><code>snap</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-snapchat">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Reddit</th><td><code>reddit.com</code></td><td><code>reddit</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-reddit">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">WhatsApp</th><td><code>whatsapp.com</code></td><td><code>whatsapp</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-whatsapp">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">BeReal</th><td><code>bere.al</code></td><td><code>bere</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-bereal">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">ABEMA</th><td><code>abema.tv</code></td><td><code>abema</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-abema">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">TVer</th><td><code>tver.jp</code></td><td><code>tver</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-tver">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">ニコニコ動画</th><td><code>nicovideo.jp</code></td><td><code>nico</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-niconico">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Amazon（ショッピング）・Amazon Music</th><td><code>amazon.co.jp</code></td><td><code>amazon</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-amazon">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Prime Video</th><td><code>primevideo.com</code><code>amazon.co.jp</code></td><td><code>prime</code><code>amazon</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-prime-video">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">メルカリ</th><td><code>jp.mercari.com</code></td><td><code>mercari</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-mercari">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">ChatGPT</th><td><code>chatgpt.com</code></td><td><code>chatgpt</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-chatgpt">直った <span class="fixed-count"></span></button></td></tr>
+    <tr><th scope="row">Gmail・Googleマップ・Googleフォト・Google ドライブ・Gemini など</th><td><code>google.com</code></td><td><code>google</code></td><td><button type="button" class="fixed-btn" data-key="suma-fix-domain-google">直った <span class="fixed-count"></span></button></td></tr>
     </tbody>
   </table>
 </section>
@@ -217,29 +232,57 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-of
 (function(){
   var API = 'https://abacus.jasoncameron.dev';
 
+  var RETRY = [3000, 8000]; // 混み合って断られたときに、少し待ってやり直す間隔
+
+  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
   async function request(action, key){
-    var res = await fetch(API + '/' + action + '/' + key + '/naotta');
-    if(action === 'get' && res.status === 404) return 0; // まだ誰も押していない
-    if(!res.ok) throw new Error(res.status);
-    return (await res.json()).value;
+    for(var i = 0; ; i++){
+      var res = await fetch(API + '/' + action + '/' + key + '/naotta');
+      if(action === 'get' && res.status === 404) return 0; // まだ誰も押していない
+      if(res.ok) return (await res.json()).value;
+      if(res.status !== 429 || i >= RETRY.length) throw new Error(res.status);
+      await wait(RETRY[i]);
+    }
   }
+
+  // 初期カウント取得。カウンターは10秒に30回までなので、画面に入ったボタンから間隔をあけて取得する
+  var queue = [], running = false;
+  async function load(btn){
+    queue.push(btn);
+    if(running) return;
+    running = true;
+    while(queue.length){
+      showCount(queue.shift());
+      await wait(450);
+    }
+    running = false;
+  }
+  function showCount(btn){
+    var countEl = btn.querySelector('.fixed-count');
+    request('get', btn.dataset.key).then(function(n){
+      if(!countEl.textContent) countEl.textContent = n;
+    }).catch(function(){});
+  }
+
+  var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      load(e.target);
+    });
+  }) : null;
 
   document.querySelectorAll('.fixed-btn').forEach(function(btn){
     var key = btn.dataset.key;
-    var countEl = btn.querySelector('.fixed-count');
-
     if(localStorage.getItem(key)) btn.classList.add('tapped');
-
-    // 初期カウント取得
-    request('get', key).then(function(n){
-      if(!countEl.textContent) countEl.textContent = n;
-    }).catch(function(){});
+    if(seen) seen.observe(btn); else load(btn);
 
     btn.addEventListener('click', async function(){
       if(localStorage.getItem(key)) return; // 既にタップ済み
       btn.disabled = true;
       try{
-        countEl.textContent = await request('hit', key);
+        btn.querySelector('.fixed-count').textContent = await request('hit', key);
         btn.classList.add('tapped');
         localStorage.setItem(key, '1');
       }catch(e){}
